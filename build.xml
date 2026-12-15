@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="LTMCoBan" default="default" basedir=".">
+    <import file="nbproject/build-impl.xml"/>
+    <!-- Dùng đường dẫn tương đối để chạy được trong thư mục có dấu tiếng Việt. -->
+    <target name="run-single" depends="compile-single,-chay"/>
+    <target name="run" depends="compile,-chay"/>
+    <target name="-chon-lop">
+        <property name="run.class" value="${main.class}"/>
+        <condition property="chua.chon.lop">
+            <equals arg1="${run.class}" arg2=""/>
+        </condition>
+    </target>
+    <target name="-huong-dan" depends="-chon-lop" if="chua.chon.lop">
+        <echo message="Mở file bài bạn muốn chạy, rồi nhấn Shift + F6 (Run File)."/>
+    </target>
+    <target name="-chay" depends="-huong-dan" unless="chua.chon.lop">
+        <exec executable="${java.home}/bin/java" failonerror="true">
+            <arg line="${run.jvmargs}"/>
+            <arg value="-cp"/>
+            <arg value="${build.classes.dir}${path.separator}lib/*"/>
+            <arg value="${run.class}"/>
+        </exec>
+    </target>
+</project>
